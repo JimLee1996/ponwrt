@@ -136,6 +136,11 @@ jobs:
           custom/scripts/settings.sh .config
           make defconfig
 
+      - name: Prepare prebuilt Rust toolchain
+        if: ${{ inputs.config_only != true }}
+        run: |
+          custom/scripts/prepare-rust.sh
+
       - name: Download sources
         if: ${{ inputs.config_only != true }}
         run: make download -j"$(nproc)"
